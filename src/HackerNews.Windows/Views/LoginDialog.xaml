@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentDialog
+    x:Class="HackerNews.Windows.Views.LoginDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    CloseButtonText="Cancel"
+    DefaultButton="Close"
+    MinWidth="460"
+    Title="Hacker News Account">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Pivot x:Name="AuthPivot">
+            <PivotItem Header="Login">
+                <StackPanel Spacing="10">
+                    <TextBox x:Name="LoginUsernameBox" Header="Username" />
+                    <PasswordBox x:Name="LoginPasswordBox" Header="Password" />
+                    <Button Click="LoginButton_Click" Content="Log In" />
+                    <TextBlock
+                        x:Name="LoginErrorText"
+                        Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+                        TextWrapping="WrapWholeWords" />
+                    <ProgressRing x:Name="LoginProgress" IsActive="True" Visibility="Collapsed" />
+                </StackPanel>
+            </PivotItem>
+
+            <PivotItem Header="Create Account">
+                <StackPanel Spacing="10">
+                    <TextBox x:Name="CreateUsernameBox" Header="Username" />
+                    <PasswordBox x:Name="CreatePasswordBox" Header="Password" />
+                    <Button Click="CreateButton_Click" Content="Create Account" />
+                    <TextBlock
+                        x:Name="CreateErrorText"
+                        Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+                        TextWrapping="WrapWholeWords" />
+                    <ProgressRing x:Name="CreateProgress" IsActive="True" Visibility="Collapsed" />
+                </StackPanel>
+            </PivotItem>
+
+            <PivotItem Header="Reset Password">
+                <StackPanel Spacing="10">
+                    <TextBlock
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Text="Enter your username and we will send a reset email." TextWrapping="WrapWholeWords" />
+                    <TextBox x:Name="ResetUsernameBox" Header="Username" />
+                    <Button Click="ResetButton_Click" Content="Send Reset Email" />
+                    <TextBlock
+                        x:Name="ResetStatusText"
+                        TextWrapping="WrapWholeWords" />
+                    <ProgressRing x:Name="ResetProgress" IsActive="True" Visibility="Collapsed" />
+                </StackPanel>
+            </PivotItem>
+        </Pivot>
+    </Grid>
+</ContentDialog>
+

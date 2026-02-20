@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "HackerNews.Windows (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "HackerNews.Windows (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

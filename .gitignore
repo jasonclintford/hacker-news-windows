@@ -1,0 +1,25 @@
+# Build outputs
+**/bin/
+**/obj/
+
+# IDE / tooling
+.vs/
+*.suo
+*.user
+*.userosscache
+*.rsuser
+
+# Logs and temp
+*.log
+*.tmp
+*.cache
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Runtime-generated WebView folders
+*.WebView2/
+EBWebView/
+

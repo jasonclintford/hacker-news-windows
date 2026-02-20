@@ -1,0 +1,60 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Restore
+        run: dotnet restore .\src\HackerNews.Windows\HackerNews.Windows.csproj
+
+      - name: Publish Single EXE
+        run: >
+          dotnet publish .\src\HackerNews.Windows\HackerNews.Windows.csproj
+          -c Release
+          -r win-x64
+          -p:Platform=x64
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:PublishTrimmed=false
+          -p:PublishReadyToRun=false
+          -p:EnableCompressionInSingleFile=true
+
+      - name: Package Release Asset
+        shell: pwsh
+        run: |
+          $publishDir = ".\src\HackerNews.Windows\bin\Release\net8.0-windows10.0.19041.0\win-x64\publish"
+          $exePath = Join-Path $publishDir "HackerNews.Windows.exe"
+          $artifactDir = ".\release-artifacts"
+          $zipPath = Join-Path $artifactDir "HackerNews.Windows-single-exe-win-x64.zip"
+
+          New-Item -ItemType Directory -Force -Path $artifactDir | Out-Null
+          Compress-Archive -Path $exePath -DestinationPath $zipPath -CompressionLevel Optimal
+
+          $hash = (Get-FileHash $zipPath -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  HackerNews.Windows-single-exe-win-x64.zip" | Set-Content (Join-Path $artifactDir "SHA256SUMS.txt")
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            release-artifacts/HackerNews.Windows-single-exe-win-x64.zip
+            release-artifacts/SHA256SUMS.txt
+
