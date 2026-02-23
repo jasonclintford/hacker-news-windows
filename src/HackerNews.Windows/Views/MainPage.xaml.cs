@@ -58,6 +58,7 @@ public sealed partial class MainPage : Page
     }
 
     public FeedViewModel ViewModel { get; }
+    public UIElement AppTitleBarElement => AppTitleBarHost;
 
     private void MainPage_Unloaded(object sender, RoutedEventArgs e)
     {

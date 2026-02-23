@@ -1,1 +1,1 @@
-79be46204e8e64877a8e0786ba156db2a368d3396e0aa9dccae7285ba3f0ac30  HackerNews.Windows-single-exe-win-x64.zip
+39ca736ed2ea3b74f433f287ae0aafa494edcac8f2751fdb3a4e465650a23a05  HackerNews.Windows-single-exe-win-x64.zip
